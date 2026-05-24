@@ -1,0 +1,79 @@
+==========================================
+PROMPT PARA CLAUDE CODE (ACTUALIZADO)
+==========================================
+
+Necesito un carrusel fullscreen profesional de imágenes para pantallas de negocio.
+
+REQUISITOS PRINCIPALES:
+- **Transiciones variadas y aleatorias**: 20 tipos diferentes (Fade, Slide Left/Right/Up/Down, Zoom In/Out, Rotate 3D, Flip 3D, Blur & Fade, Scale Pulse, Diagonal Slide, Ripple, Split, Swipe, Bounce, Skew, Color Wash, Mosaic, Curtain)
+- **Selección inteligente**: Cada slide usa una transición diferente al azar, sin repetir la anterior
+- Ciclo automático cada 5 segundos (sin afectar la duración de transición)
+- Fullscreen sin controles visibles
+- Mostrar nombre de platillo/bebida debajo de foto
+- Barra de progreso animada
+- Botones de control sutiles (anterior, pausa, siguiente)
+- Flechas del teclado para navegar, espacio para pausa
+- Service Worker para funcionar offline (caché automático)
+- Responsive para cualquier resolución de pantalla
+- Optimizado para estar encendido 24/7 sin problemas
+
+ESTRUCTURA:
+- Un archivo HTML único (carrusel.html) con CSS y JS integrado
+- Un archivo Service Worker (sw.js) para caché offline
+- Carpeta /fotos/ con las imágenes
+- README con instrucciones de setup y deployment en Cloudflare Pages
+
+DISEÑO:
+- Fondo: degradado oscuro (#1a1a1a a #2d2d2d)
+- Texto: blanco
+- Barra de progreso: gradiente naranja/dorado
+- Botones: estilo vidrio esmerilado (semi-transparentes)
+
+IMÁGENES:
+Las fotos vienen de un array JavaScript. Ejemplo:
+const IMAGES = [
+    { url: 'ceviche.jpg', name: 'Ceviche Fresco' },
+    { url: 'margarita.jpg', name: 'Margarita Premium' },
+    { url: 'tacos.jpg', name: 'Tacos al Pastor' },
+];
+
+TRANSICIONES (MUY IMPORTANTE):
+Implementar 20 tipos de transiciones CSS diferentes:
+1. Fade (opacidad 0→1→0)
+2. Slide Left/Right/Up/Down (translateX/Y)
+3. Zoom In/Out (scale + opacity)
+4. Rotate 3D (rotateY con perspective)
+5. Flip 3D (rotateX con perspective)
+6. Blur & Fade (filter blur + opacity)
+7. Scale Pulse (expand-contract-fade)
+8. Diagonal Slide (translate diagonal)
+9. Ripple (radial gradient animation)
+10. Split (clip-path divide)
+11. Swipe (clip-path cortina)
+12. Bounce (cubic-bezier bouncy)
+13. Skew (skewX/skewY)
+14. Color Wash (overlay que barre)
+15. Mosaic (clip-path polígonos)
+16. Curtain (clip-path circular)
+
+Sistema de selección aleatoria:
+- getRandomTransition() elige una al azar
+- Evita repetir la misma dos veces seguidas
+- Aplica clase CSS: transition-{nombre}
+- Cada transición tiene su keyframe animation
+- Duración: 1.0-1.5s (GPU-accelerated con will-change)
+
+DEPLOYMENT:
+- Todo listo para subir a Cloudflare Pages
+- Repo en GitHub
+- Actualización automática en cada push
+
+NOTAS:
+- Sin dependencias externas
+- Sin backend/servidor
+- Solo HTML/CSS/JavaScript vanilla
+- Optimizado para performance (sin lag)
+- Cumple con caché offline automático
+- Todas las transiciones GPU-accelerated
+
+¿Puedes crear todo esto? Incluye README con pasos claros y un catálogo visual de transiciones.
