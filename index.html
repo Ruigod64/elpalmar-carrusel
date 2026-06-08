@@ -246,6 +246,14 @@
             p.src     = src;
         }
 
+        // Precarga las próximas `count` imágenes para que estén listas
+        // aunque el wifi del local titubee.
+        function preloadAhead(fromIdx, count = 3) {
+            for (let i = 1; i <= count; i++) {
+                preloadImage((fromIdx + i) % IMAGES.length);
+            }
+        }
+
         // ── Advance to slide ──
         function goToSlide(nextIdx) {
             if (isTransitioning) return;
@@ -275,21 +283,33 @@
             fgSlide.className = `slide entering transition-${transition}`;
 
             setTimeout(() => {
-                // Swap: bg takes fg's image, fg hides
+                // Swap: bg takes fg's image. La capa de adelante (fg) sigue
+                // visible y tapando hasta que bg confirme que ya pintó la
+                // imagen nueva — así no queda un cuadro en negro en la TV.
                 bgImg.src = fgImg.src;
                 bgImg.alt = fgImg.alt;
                 blurBg.style.backgroundImage = blurFg.style.backgroundImage;
 
-                fgSlide.className = 'slide'; // removes entering → opacity:0
+                const finalize = () => {
+                    fgSlide.className = 'slide'; // ahora sí: ocultar fg (opacity:0)
 
-                currentIndex    = nextIdx;
-                isTransitioning = false;
-                updateInfo(currentIndex);
+                    currentIndex    = nextIdx;
+                    isTransitioning = false;
+                    updateInfo(currentIndex);
 
-                // Preload next
-                preloadImage((currentIndex + 1) % IMAGES.length);
+                    // Precargar las próximas imágenes
+                    preloadAhead(currentIndex);
 
-                if (isPlaying) scheduleNext();
+                    if (isPlaying) scheduleNext();
+                };
+
+                // Esperar a que bg tenga la imagen lista antes de destapar.
+                if (bgImg.decode) {
+                    bgImg.decode().then(finalize).catch(finalize);
+                } else {
+                    // Fallback navegadores viejos: esperar dos cuadros
+                    requestAnimationFrame(() => requestAnimationFrame(finalize));
+                }
             }, TRANSITION_DURATION + 60);
         }
 
@@ -411,7 +431,7 @@
 
             // Iniciar carrusel de inmediato — no esperar onload
             updateInfo(0);
-            preloadImage(1);
+            preloadAhead(0);
             scheduleNext();
         }
 

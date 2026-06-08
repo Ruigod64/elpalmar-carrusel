@@ -18,7 +18,7 @@ const CACHE_NAME = 'elpalmar-cache';
 self.addEventListener('install', event => {
     event.waitUntil(
         caches.open(CACHE_NAME)
-            .then(cache => cache.addAll(['./carrusel.html', './sw.js']))
+            .then(cache => cache.addAll(['./', './index.html', './styles.css']))
             .then(() => self.skipWaiting())
     );
 });
@@ -81,6 +81,6 @@ async function cacheFirst(request) {
                 { headers: { 'Content-Type': 'image/svg+xml' } }
             );
         }
-        return cache.match('./carrusel.html');
+        return cache.match('./index.html') || cache.match('./');
     }
 }
