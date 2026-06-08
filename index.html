@@ -193,11 +193,14 @@
             { url: 'My Post copiar-4 (1).png',      name: '' },
         ];
 
+        // Solo transiciones "seguras" para navegadores débiles (Amazon Silk en la TV):
+        // puro opacity / translate / scale — sin 3D (rotate/flip), sin filter
+        // (blurFade) y sin clip-path (ripple/split/swipe/mosaic/curtain), que
+        // provocan flashes negros y recortes en ese navegador.
         const TRANSITIONS = [
             'fade', 'slideLeft', 'slideRight', 'slideUp', 'slideDown',
-            'zoomIn', 'zoomOut', 'rotate', 'flip', 'blurFade',
-            'scalePulse', 'diagonalSlide', 'ripple', 'split', 'swipe',
-            'bounce', 'skew', 'colorWash', 'mosaic', 'curtain'
+            'zoomIn', 'zoomOut', 'scalePulse', 'diagonalSlide',
+            'bounce', 'skew'
         ];
 
         // ══════════════════════════════════════════
